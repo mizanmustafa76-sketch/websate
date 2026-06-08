@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>✦ Wahana Kayu Furniture ✦</title>
+
+<style>
+    .language-switcher{
+    position:fixed;
+    right:20px;
+    top:20px;
+    z-index:2000;
+}
+
+.language-switcher button{
+    background:#8b5e3c;
+    color:white;
+    border:none;
+    padding:8px 12px;
+    border-radius:10px;
+    cursor:pointer;
+    margin-left:5px;
+}
+
+.language-switcher button:hover{
+    background:#6b4f3b;
+}
+:root{
+    --primary:#6b4f3b;
+    --secondary:#8b5e3c;
+    --light:#f5f1eb;
+    --white:#ffffff;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:linear-gradient(to bottom,#f5f1eb,#ebe3d8);
+    color:#333;
+}
+
+/* NAVBAR */
+nav{
+    position:fixed;
+    width:100%;
+    top:0;
+    z-index:1000;
+    background:rgba(107,79,59,0.95);
+    backdrop-filter:blur(10px);
+    padding:15px 0;
+}
+
+nav ul{
+    display:flex;
+    justify-content:center;
+    gap:40px;
+    list-style:none;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    font-weight:600;
+    transition:.3s;
+}
+
+nav a:hover{
+    color:#f8e4c3;
+}
+
+/* HERO */
+header{
+    height:100vh;
+    background:
+    linear-gradient(rgba(0,0,0,.55),
+    rgba(0,0,0,.55)),
+    url('https://wahanakayu.com/wp-content/uploads/2020/08/Monzella-Cabinet1-300x300.jpg');
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:white;
+}
+
+header h1{
+    font-size:70px;
+    letter-spacing:3px;
+    margin-bottom:15px;
+    text-shadow:2px 2px 10px rgba(0,0,0,.5);
+}
+
+header p{
+    font-size:24px;
+    margin-bottom:25px;
+}
+
+.btn{
+    background:var(--secondary);
+    color:white;
+    padding:14px 30px;
+    border-radius:30px;
+    text-decoration:none;
+    font-weight:bold;
+    transition:.3s;
+}
+
+.btn:hover{
+    background:var(--primary);
+    transform:translateY(-3px);
+}
+
+/* CONTAINER */
+.container{
+    width:90%;
+    max-width:1200px;
+    margin:auto;
+}
+
+.section{
+    padding:80px 0;
+}
+
+.section-title{
+    text-align:center;
+    font-size:36px;
+    color:var(--primary);
+    margin-bottom:40px;
+}
+
+.section-title::after{
+    content:'';
+    display:block;
+    width:80px;
+    height:4px;
+    background:var(--secondary);
+    margin:10px auto;
+    border-radius:10px;
+}
+
+/* STATS */
+.stats{
+    display:flex;
+    justify-content:center;
+    gap:25px;
+    flex-wrap:wrap;
+    margin-top:-50px;
+}
+
+.stat-box{
+    background:white;
+    padding:25px;
+    width:220px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 8px 20px rgba(0,0,0,.1);
+}
+
+.stat-box h3{
+    color:var(--primary);
+    font-size:32px;
+}
+
+/* PRODUCTS */
+.products{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:25px;
+    max-width:900px;
+    margin:auto;
+}
+.item{
+    background:white;
+    border-radius:10px;
+    overflow:hidden;
+    box-shadow:0 8px 20px rgba(0,0,0,.1);
+    transition:.4s;
+}
+
+.item:hover{
+    transform:translateY(-10px) scale(1.02);
+    box-shadow:0 15px 30px rgba(0,0,0,.15);
+}
+
+.item img{
+    width:70%;
+    height:180px;
+    object-fit:contain;
+    background:#ffffff;
+    padding:5px;
+    display:block;
+    margin:auto;
+}
+
+.item h3{
+    text-align:center;
+    color:var(--primary);
+    margin-top:15px;
+}
+
+.price{
+    text-align:center;
+    color:var(--secondary);
+    font-weight:bold;
+    font-size:20px;
+    padding:15px;
+}
+
+/* FEATURES */
+.features{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:15px;
+    max-width:1000px;
+    margin:auto;
+}
+
+.feature{
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 4px 12px rgba(0,0,0,.08);
+}
+
+.feature h3{
+    color:var(--primary);
+    margin-bottom:8px;
+    font-size:18px;
+}
+
+.feature p{
+    font-size:14px;
+    line-height:1.5;
+}
+/* INFO */
+.info-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    border-top:5px solid var(--secondary);
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+}
+
+.card h2{
+    color:var(--primary);
+    margin-bottom:15px;
+}
+
+.card p{
+    line-height:1.7;
+}
+
+/* TESTIMONI */
+.testimonials{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:20px;
+}
+
+.testimonial{
+    width:100%;
+    max-width:700px;
+    background:white;
+    padding:20px 25px;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+}
+
+.testimonial p{
+    font-size:15px;
+    line-height:1.7;
+    color:#555;
+    text-align:center;
+    font-style:italic;
+}
+.testimonial{
+    width:100%;
+    max-width:700px;
+    background:white;
+    padding:20px 25px;
+    border-radius:15px;
+    border-left:5px solid var(--secondary);
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+}
+
+/* CONTACT */
+.contact-box{
+    background:linear-gradient(135deg,#6b4f3b,#8b5e3c);
+    color:white;
+    padding:40px;
+    border-radius:20px;
+    text-align:center;
+}
+
+.contact-box p{
+    margin:10px 0;
+}
+
+/* FOOTER */
+/* FOOTER */
+footer{
+    background:var(--primary);
+    color:white;
+    text-align:center;
+    padding:25px;
+    margin-top:50px;
+}
+
+/* ESTIMASI PENGIRIMAN */
+/* ESTIMASI PENGIRIMAN */
+.shipping-grid{
+    display:grid;
+    grid-template-columns:repeat(6, 1fr);
+    gap:12px;
+    max-width:1200px;
+    margin:auto;
+}
+
+.shipping-grid .card{
+    padding:15px;
+    text-align:center;
+}
+
+.shipping-grid .card h2{
+    font-size:16px;
+    margin-bottom:8px;
+    color:var(--primary);
+}
+
+.shipping-grid .card p{
+    font-size:13px;
+    line-height:1.4;
+}
+/* SERTIFIKAT */
+#Sertifikat .products{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:50px;
+}
+
+#Sertifikat .item{
+    width:100%;
+    max-width:1000px;
+}
+
+#Sertifikat .item img{
+    width:100%;
+    height:auto;
+    border-radius:10px;
+    box-shadow:0 10px 25px rgba(0,0,0,.15);
+}
+/* RESPONSIVE */
+@media(max-width:768px){
+    header h1{
+        font-size:40px;
+    }
+
+    header p{
+        font-size:20px;
+    }
+
+    nav ul{
+        gap:15px;
+        flex-wrap:wrap;
+    }
+}
+/* TENTANG KAMI LEBIH RAPI */
+#tentang .info-grid{
+    max-width:900px;
+    margin:auto;
+    gap:25px;
+}
+
+#tentang .card{
+    padding:25px;
+}
+
+#tentang .card p{
+    font-size:15px;
+    line-height:1.8;
+    text-align:justify;
+}
+
+#tentang .card h2{
+    font-size:24px;
+    margin-bottom:12px;
+}
+/* PRODUK UNGGULAN */
+#unggulan .products{
+    display:flex;
+    justify-content:center;
+    gap:25px;
+    flex-wrap:wrap;
+}
+
+#unggulan .item{
+    max-width:280px;
+}
+
+#unggulan .item img{
+    width:75%;
+    height:180px;
+}
+</style>
+</head>
+
+<body>
+    <div class="language-switcher">
+    <button onclick="changeLanguage('id')">🇮🇩 Indonesia</button>
+    <button onclick="changeLanguage('en')">🇬🇧 English</button>
+    <button onclick="changeLanguage('cn')">🇨🇳 中文</button>
+</div>
+
+<nav>
+<ul>
+<li><a href="#beranda">Beranda</a></li>
+<li><a href="#produk">Produk</a></li>
+<li><a href="#tentang">Tentang</a></li>
+<li><a href="sertifikat.html">Sertifikat</a></li>
+<li><a href="faq.html">FAQ</a></li>
+<li><a href="#kontak">Kontak</a></li>
+</ul>
+</nav>
+
+<header id="beranda">
+
+<h1
+data-id="✦ WAHANA KAYU ✦"
+data-en="✦ WAHANA KAYU ✦"
+data-cn="✦ 瓦哈纳木业 ✦">
+✦ WAHANA KAYU ✦
+</h1>
+
+<p
+data-id="Furniture Kayu Berkualitas untuk Rumah Modern"
+data-en="Quality Wooden Furniture for Modern Homes"
+data-cn="现代家居优质木制家具">
+Furniture Kayu Berkualitas untuk Rumah Modern
+</p>
+
+<a
+href="https://wa.me/628112774451"
+class="btn"
+data-id="Hubungi Kami"
+data-en="Contact Us"
+data-cn="联系我们">
+Hubungi Kami
+</a>
+
+</header>
+
+<section class="stats">
+
+    <div class="stat-box">
+        <h3>20+</h3>
+        <p
+        data-id="Negara Tujuan"
+        data-en="Destination Countries"
+        data-cn="出口国家">
+        Negara Tujuan
+        </p>
+    </div>
+
+    <div class="stat-box">
+        <h3>15+</h3>
+        <p
+        data-id="Tahun Pengalaman"
+        data-en="Years of Experience"
+        data-cn="经验年限">
+        Tahun Pengalaman
+        </p>
+    </div>
+
+    <div class="stat-box">
+        <h3>500+</h3>
+        <p
+        data-id="Produk Terjual"
+        data-en="Products Sold"
+        data-cn="已售产品">
+        Produk Terjual
+        </p>
+    </div>
+
+</section>
+
+<div class="container">
+
+<!-- KATEGORI PRODUK -->
+<section class="section" id="produk">
+
+<h2 class="section-title"
+data-id="Kategori Produk"
+data-en="Product Categories"
+data-cn="产品类别">
+Kategori Produk
+</h2>
+
+<div class="products">
+
+
+<div class="item">
+<img src="https://wahanakayu.com/wp-content/uploads/2020/08/Butterfly-Chair-scaled-300x300.jpg" alt="Butterfly Chair">
+<h3>Butterfly Chair</h3>
+</div>
+
+<div class="item">
+<img src="https://wahanakayu.com/wp-content/uploads/2019/09/Estu-Chair-1-scaled-300x300.jpg" alt="Estu Chair">
+<h3>Estu Chair</h3>
+</div>
+
+<div class="item">
+<img src="https://wahanakayu.com/wp-content/uploads/2019/09/Dallas-Chair-1-scaled-300x300.jpg" alt="Dallas Chair">
+<h3>Dallas Chair</h3>
+</div>
+
+<div class="item">
+<img src="https://wahanakayu.com/wp-content/uploads/2020/08/Demang-Bookshelf-scaled-300x300.jpg" alt="Demang Bookshelf">
+<h3>Demang Bookshelf</h3>
+</div>
+
+<div class="item">
+<img src="https://wahanakayu.com/wp-content/uploads/2020/08/Monzella-Cabinet1-300x300.jpg" alt="Monzella Cabinet">
+<h3>Monzella Cabinet</h3>
+</div>
+
+<div class="item">
+<img src="https://wahanakayu.com/wp-content/uploads/2020/08/Sally-Cabinet-300x300.jpg" alt="Sally Cabinet">
+<h3>Sally Cabinet</h3>
+</div>
+
+</div>
+</section>
+
+
+<!-- PRODUK UNGGULAN -->
+<section class="section" id="unggulan">
+
+<h2 class="section-title"
+data-id="Produk Unggulan"
+data-en="Featured Products"
+data-cn="精选产品">
+Produk Unggulan
+</h2>
+
+<div class="products">
+
+<div class="item">
+<img src="https://wahanakayu.com/wp-content/uploads/2019/09/Estu-Chair-1-scaled-300x300.jpg" alt="Estu Chair">
+<h3>Estu Chair</h3>
+<p class="price">Rp 1.450.000</p>
+</div>
+<div class="item">
+<img src="https://wahanakayu.com/wp-content/uploads/2020/08/Sally-Cabinet-300x300.jpg" alt="Sally Cabinet">
+<h3>Sally Cabinet</h3>
+</div>
+
+</div>
+
+</section>
+
+</div>
+<!-- LAYANAN KAMI -->
+<section class="section" id="layanan">
+
+<h2 class="section-title"
+data-id="Layanan Kami"
+data-en="Our Services"
+data-cn="我们的服务">
+Layanan Kami
+</h2>
+
+<div class="card" style="max-width:900px;margin:auto;text-align:center;">
+
+<p
+data-id="Kami siap mewujudkan kebutuhan furnitur Anda melalui layanan produksi yang dapat disesuaikan dengan spesifikasi yang diinginkan, mulai dari ukuran, desain, hingga pemilihan material."
+data-en="We are ready to bring your furniture ideas to life through customized production services tailored to your specifications, including size, design, and material selection."
+data-cn="我们提供定制家具生产服务，可根据您的需求调整尺寸、设计和材料选择，实现您的家具构想。">
+Kami siap mewujudkan kebutuhan furnitur Anda melalui layanan produksi yang dapat disesuaikan dengan spesifikasi yang diinginkan, mulai dari ukuran, desain, hingga pemilihan material.
+</p>
+
+<br>
+
+<p
+data-id="Kami menyediakan layanan interior secara menyeluruh, mencakup perancangan konsep, pembuatan gambar teknis dan model 3D, hingga proses produksi. Seluruh pekerjaan kami dilaksanakan secara profesional dengan komitmen terhadap kualitas, ketepatan waktu, dan kepuasan pelanggan."
+data-en="We provide comprehensive interior services, including concept design, technical drawings, 3D modeling, and production. All projects are carried out professionally with a commitment to quality, timely delivery, and customer satisfaction."
+data-cn="我们提供全面的室内设计服务，包括概念设计、技术图纸、3D建模以及生产制造。所有项目均以专业态度执行，并致力于品质、准时交付和客户满意度。">
+Kami menyediakan layanan interior secara menyeluruh, mencakup perancangan konsep, pembuatan gambar teknis dan model 3D, hingga proses produksi. Seluruh pekerjaan kami dilaksanakan secara profesional dengan komitmen terhadap kualitas, ketepatan waktu, dan kepuasan pelanggan.
+</p>
+
+</div>
+
+</section>
+
+<section class="section">
+
+<h2 class="section-title"
+data-id="Mengapa Memilih Kami?"
+data-en="Why Choose Us?"
+data-cn="为什么选择我们？">
+Mengapa Memilih Kami?
+</h2>
+
+<div class="features">
+
+<div class="feature">
+
+<h3
+data-id="🌳 Kayu Berkualitas"
+data-en="🌳 Quality Wood"
+data-cn="🌳 优质木材">
+🌳 Kayu Berkualitas
+</h3>
+
+<p
+data-id="Menggunakan material pilihan dengan standar ekspor."
+data-en="Using selected materials with export standards."
+data-cn="采用符合出口标准的优质材料。">
+Menggunakan material pilihan dengan standar ekspor.
+</p>
+
+</div>
+
+<div class="feature">
+<h3
+data-id="🎨 Desain Modern"
+data-en="🎨 Modern Design"
+data-cn="🎨 现代设计">
+🎨 Desain Modern
+</h3>
+<p
+data-id="Desain elegan dan cocok untuk berbagai interior."
+data-en="Elegant design and suitable for various interiors."
+data-cn="优雅的设计，适合各种室内环境。">
+Desain elegan dan cocok untuk berbagai interior.
+</p>
+</div>
+
+<div class="feature">
+<h3
+data-id="🚢 Ekspor Global"
+data-en="🚢 Global Export"
+data-cn="🚢 全球出口">
+🚢 Ekspor Global
+</h3>
+<p
+data-id="Melayani pasar Asia, Eropa, dan Amerika."
+data-en="Serving markets in Asia, Europe, and America."
+data-cn="服务亚洲、欧洲和美洲市场。">
+Melayani pasar Asia, Eropa, dan Amerika.
+</p>
+</div>
+
+<div class="feature">
+<h3
+data-id="🛠️ Handmade"
+data-en="🛠️ Handmade"
+data-cn="🛠️ 手工制作">
+🛠️ Handmade
+</h3>
+<p
+data-id="Dikerjakan oleh pengrajin berpengalaman."
+data-en="Made by experienced craftsmen."
+data-cn="由经验丰富的工匠制作。">
+Dikerjakan oleh pengrajin berpengalaman.
+</p>
+</div>
+
+</div>
+</section>
+
+<section class="section" id="tentang">
+
+<div class="info-grid">
+
+<div class="card">
+<h2
+data-id="Tentang Kami"
+data-en="About Us"
+data-cn="关于我们">
+Tentang Kami
+</h2>
+<p
+data-id="CV. WAHANA KAYU menyediakan furniture kayu berkualitas dengan desain modern dan bahan pilihan untuk kebutuhan rumah, kantor maupun proyek interior."
+data-en="CV. WAHANA KAYU provides quality wooden furniture with modern design and selected materials for home, office and interior projects."
+data-cn="CV. WAHANA KAYU 提供优质木制家具，设计现代，材料精选，适用于家庭、办公室和室内项目。">
+CV. WAHANA KAYU menyediakan furniture kayu berkualitas
+dengan desain modern dan bahan pilihan untuk kebutuhan rumah,
+kantor maupun proyek interior.
+</p>
+</div>
+
+<div class="card">
+<h2
+data-id="Market Reach"
+data-en="Market Reach"
+data-cn="市场覆盖">
+Market Reach
+</h2>
+<p
+data-id="Melayani pasar Indonesia, Asia Tenggara, Eropa dan Amerika."
+data-en="Serving markets in Indonesia, Southeast Asia, Europe and America."
+data-cn="服务印尼、东南亚、欧洲和美洲市场。">
+Melayani pasar Indonesia, Asia Tenggara, Eropa dan Amerika.
+</p>
+
+<p
+data-id="Indonesia termasuk salah satu eksportir furniture kayu terbesar di dunia."
+data-en="Indonesia is one of the largest exporters of wooden furniture in the world."
+data-cn="印度尼西亚是世界上最大的木制家具出口国之一。">
+Indonesia termasuk salah satu eksportir furniture kayu terbesar di dunia.
+</p>
+
+</div>
+
+</section>
+
+
+
+<section class="section">
+
+<h2 class="section-title"
+data-id="Testimoni Pelanggan"
+data-en="Customer Testimonials"
+data-cn="客户评价">
+Testimoni Pelanggan
+</h2>
+
+<div class="testimonials">
+
+<div class="testimonial">
+<p
+data-id='"Kualitas furniture sangat baik dan finishing rapi. Cocok untuk rumah modern."'
+data-en='"The furniture quality is excellent with neat finishing. Perfect for modern homes."'
+data-cn='"家具质量非常好，做工精细，非常适合现代家居。"'>
+
+"Kualitas furniture sangat baik dan finishing rapi. Cocok untuk rumah modern."
+
+</p>
+</div>
+
+<div class="testimonial">
+<p
+data-id='"Pengiriman tepat waktu dan kualitas sesuai harapan."'
+data-en='"On-time delivery and quality as expected."'
+data-cn='"准时交货，产品质量符合预期。"'>
+
+"Pengiriman tepat waktu dan kualitas sesuai harapan."
+
+</p>
+</div>
+
+<div class="testimonial">
+<p
+data-id='"Desain unik dan bahan kayunya premium."'
+data-en='"Unique design with premium wood materials."'
+data-cn='"设计独特，采用优质木材。"'>
+
+"Desain unik dan bahan kayunya premium."
+
+</p>
+</div>
+
+</div>
+
+</section>
+
+
+<section class="section">
+
+<h2 class="section-title"
+data-id="Estimasi Pengiriman"
+data-en="Shipping Estimate"
+data-cn="运输时间估计">
+Estimasi Pengiriman
+</h2>
+
+<div class="shipping-grid">
+
+<div class="card">
+<h2>🚚 Jawa</h2>
+
+<p
+data-id="Estimasi pengiriman 1 - 3 hari kerja."
+data-en="Estimated delivery 1 - 3 working days."
+data-cn="预计送达时间 1 - 3 个工作日。">
+Estimasi pengiriman 1 - 3 hari kerja.
+</p>
+
+</div>
+
+
+<div class="card">
+<h2>🚚 Sumatera</h2>
+
+<p
+data-id="Estimasi pengiriman 3 - 7 hari kerja."
+data-en="Estimated delivery 3 - 7 working days."
+data-cn="预计送达时间 3 - 7 个工作日。">
+Estimasi pengiriman 3 - 7 hari kerja.
+</p>
+
+</div>
+
+
+<div class="card">
+<h2>🚚 Kalimantan</h2>
+
+<p
+data-id="Estimasi pengiriman 5 - 10 hari kerja."
+data-en="Estimated delivery 5 - 10 working days."
+data-cn="预计送达时间 5 - 10 个工作日。">
+Estimasi pengiriman 5 - 10 hari kerja.
+</p>
+
+</div>
+
+
+<div class="card">
+<h2>🚚 Sulawesi</h2>
+
+<p
+data-id="Estimasi pengiriman 5 - 10 hari kerja."
+data-en="Estimated delivery 5 - 10 working days."
+data-cn="预计送达时间 5 - 10 个工作日。">
+Estimasi pengiriman 5 - 10 hari kerja.
+</p>
+
+</div>
+
+
+<div class="card">
+<h2>🚚 Bali & Nusa Tenggara</h2>
+
+<p
+data-id="Estimasi pengiriman 4 - 8 hari kerja."
+data-en="Estimated delivery 4 - 8 working days."
+data-cn="预计送达时间 4 - 8 个工作日。">
+Estimasi pengiriman 4 - 8 hari kerja.
+</p>
+
+</div>
+
+
+<div class="card">
+<h2>🚚 Maluku & Papua</h2>
+
+<p
+data-id="Estimasi pengiriman 7 - 14 hari kerja."
+data-en="Estimated delivery 7 - 14 working days."
+data-cn="预计送达时间 7 - 14 个工作日。">
+Estimasi pengiriman 7 - 14 hari kerja.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<section class="section" id="kontak">
+
+<div class="contact-box">
+
+<h2
+data-id="Hubungi Kami"
+data-en="Contact Us"
+data-cn="联系我们">
+Hubungi Kami
+</h2>
+
+<p>📱 WhatsApp : +62 811-2774-451</p>
+
+<p>📷 Instagram : @CV.WAHANAKAYU</p>
+
+<p>✉️ Email : halo@wahanakayu.com</p>
+
+<p
+data-id="Jl. Soekarno Hatta KM 07, Ngabul RT 01/02 Jepara, Penggung, Ngabul, Kec. Tahunan, Kabupaten Jepara, Jawa Tengah 59428 Indonesia"
+data-en="Jl. Soekarno Hatta KM 07, Ngabul RT 01/02 Jepara, Penggung, Ngabul, Tahunan District, Jepara Regency, Central Java 59428, Indonesia"
+data-cn="印度尼西亚中爪哇省哲帕拉县塔胡南区 Ngabul 村 Soekarno Hatta 路 KM 07">
+📍 Jl. Soekarno Hatta KM 07, Ngabul RT 01/02 Jepara, Penggung, Ngabul, Kec. Tahunan, Kabupaten Jepara, Jawa Tengah 59428 Indonesia
+</p>
+
+
+</div>
+
+</section>
+
+
+<footer>
+
+<p
+data-id="© 2026 CV. WAHANA KAYU | Furniture Kayu Berkualitas Indonesia"
+data-en="© 2026 CV. WAHANA KAYU | Quality Wooden Furniture from Indonesia"
+data-cn="© 2026 CV. WAHANA KAYU | 印度尼西亚优质木制家具">
+© 2026 CV. WAHANA KAYU | Furniture Kayu Berkualitas Indonesia
+</p>
+
+</footer>
+
+<script>
+
+function changeLanguage(lang){
+
+    document.querySelectorAll("[data-id]").forEach(function(element){
+
+        if(lang === "id"){
+            element.textContent = element.getAttribute("data-id");
+        }
+
+        else if(lang === "en"){
+            element.textContent = element.getAttribute("data-en");
+        }
+
+        else if(lang === "cn"){
+            element.textContent = element.getAttribute("data-cn");
+        }
+
+    });
+
+}
+
+</script>
+
+</body>
+</html>
+```
+
+
+</body>
+</html>
